@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WagyuChain: Arsitektur Smart Supply Chain Wagyu Jepang–Indonesia</title>
+<style>
+:root{--bg:#e9eef2;--bar:#fff;--ink:#132a3e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e161d;--bar:#18242e;--ink:#e7eef4}}
+:root[data-theme=dark]{--bg:#0e161d;--bar:#18242e;--ink:#e7eef4}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+#view{flex:1;position:relative;overflow:hidden;min-height:0}
+#stage{position:absolute;left:0;top:0;width:1600px;height:1130px;background:#fff;color:#132a3e;transform-origin:0 0;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+svg{position:absolute;inset:0;pointer-events:none;z-index:1}
+.b,.t{position:absolute;box-sizing:border-box;transition:opacity .5s,box-shadow .5s}
+.b{z-index:2;border:1px solid #cfdbe6;border-top:3px solid var(--c);border-radius:8px;padding:9px 12px;font-size:11.3px;line-height:17px;color:#4b6175;background:color-mix(in srgb,var(--c) 5%,#fff)}
+.b.side{border-top-width:1px;border-left:4px solid var(--c)}
+.b h3{margin:0 0 4px;font-size:12.4px;line-height:17px;color:#132a3e}
+.b p{margin:0;white-space:pre-line}
+.t{z-index:3;font-size:11.5px;font-weight:700;color:var(--c)}
+path{fill:none;stroke-width:1.7;transition:opacity .5s}
+path.d{stroke-dasharray:6 5}
+.dim{opacity:.14}.hot{box-shadow:0 10px 26px #132a3e20}.al{animation:p 1.8s infinite}
+@keyframes p{50%{box-shadow:0 0 0 6px #c0673f28}}
+#bar{flex:none;background:var(--bar);border-top:1px solid #8aa0b438;display:flex;align-items:center;gap:6px;padding:8px 14px;flex-wrap:wrap;z-index:2}
+#cap{margin-right:auto;font-size:13px;max-width:440px}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+button{border:1px solid #8aa0b455;background:0;color:inherit;border-radius:8px;padding:6px 10px;font:600 12px/1 inherit;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:#1b6272;border-color:#1b6272;color:#fff}
+button:focus-visible{outline:2px solid #1b6272;outline-offset:2px}
+@media(max-width:900px){#cap{flex:1 1 100%;margin-bottom:4px;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage"></div></div>
+<div id="bar">
+  <span id="cap">Tekan → atau Spasi untuk memulai tur arsitektur. F untuk layar penuh.</span>
+  <nav aria-label="Kontrol tur arsitektur"></nav>
+</div>
+<script>
+const S=document.getElementById('stage'),N=document.querySelector('nav');
+const C={t:'#1b6272',b:'#2f6f9f',n:'#3f5f8f',p:'#6a5a9c',g:'#1f8270',o:'#c0673f',r:'#b4364a',s:'#5a6f85'};
+function add(cls,g,x,y,w,h,c,html){
+  const e=document.createElement('div');
+  e.className=cls;e.dataset.g=g;
+  e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;${h?`height:${h}px;`:''}--c:${C[c]}`;
+  e.innerHTML=html;S.append(e);return e;
+}
+const box=(g,x,y,w,h,c,t,p,k='')=>add('b '+k,g,x,y,w,h,c,`<h3>${t}</h3><p>${p}</p>`);
+const label=(g,x,y,t,c='b',css='')=>add('t',g,x,y,950,0,c,t).style.cssText+=css;
+
+// Header
+label('h',42,20,'<span style="background:#1b6272;color:#fff;border-radius:8px;padding:2px 11px;font-size:21px">W</span> <span style="font-size:22px;color:#132a3e">WagyuChain</span> <span style="font-size:13.5px;font-weight:400;color:#4b6175">Arsitektur Smart Supply Chain Daging Segar Wagyu Jepang–Indonesia (0–2°C)</span>');
+label('h',88,54,'Kelompok 10 • Teknik Komputer UNSOED • Terkalibrasi 3 Dataset Kaggle & Simulasi Excel 54 Jam • Format A3 Lanskap','s',';font-weight:400');
+['1.200 kg/siklus (3 SKU)','0–2°C Vac · 0–4°C MAP','IoT + E-Nose · 5 mnt','TVC <6,0 · TPA 0,69%'].forEach((t,i)=>
+  add('b','h',1010+i*139,28,131,30,'s',t).style.cssText+=';border-top-width:1px;border-radius:20px;padding:5px 4px;text-align:center;font-weight:600;color:#132a3e'
+);
+
+// Column titles
+label('1',42,96,'01 ALUR FISIK RANTAI DINGIN (HULU → HILIR)');
+label('2 3',438,96,'02 PLATFORM DIGITAL, INTEGRASI DATA & KEAMANAN (ZERO-TRUST)');
+label('4',1178,96,'03 ANALITIK, DASHBOARD & RESPONS GANGGUAN 54 JAM');
+
+// Column 1: 5 Physical SCOR steps
+[
+  [124,140,'t','01 Hulu Jepang (RPH Hyogo & Miyazaki)','<b>JP-ID 10-Digit + Tag RFID UHF & QR GS1</b>\nKobechikusan / SFOODS • Grade BMS 8–12\nVac 0–2°C (ED 35–40 hr); tag Rp4.500 (<0,04%)'],
+  [280,140,'b','02 Air-Freight & Hub Transit (KIX/NRT–SIN)','<b>Coolbox PCM + Sensor IoT & E-Nose VOC</b>\nKaggle Kobe Beef: 515 ke SIN, 0 langsung RI\nIn-flight buffer 5 mnt; MQ135/MQ137 deteksi NH3'],
+  [436,140,'n','03 Karantina & Bea Cukai (Bandara CGK)','<b>Pre-Clearance Digital Jalur Hijau (&lt;4 jam)</b>\nHash Sertifikat Halal BPJPH & Health PDF\nCegah hold apron 54 jam & demurrage Rp45 jt'],
+  [592,140,'p','04 DC Cold Storage Jakarta & Slicing MAP','<b>Chiller 0–2°C • Ribeye, Striploin & Sliced</b>\n500 + 400 + 300 kg (buffer mitigasi 1.310 kg)\nAI TVC + FEFO dinamis; MAP ED 5–7 hari'],
+  [748,144,'g','05 Hilir HORECA & Ritel Premium','<b>5 Jaringan Steakhouse & Ritel Jabodetabek</b>\nScan QR chef/konsumen: asal, BMS & Halal\nDynamic Markdown B2B 20–25% (serap 135 kg)']
+].forEach(a=>box('1',42,a[0],306,a[1],a[2],a[3],a[4],'side'));
+
+// Column 2 Top: Gateways
+box('2',438,124,219,92,'b','REST API / HTTPS & EPCIS','Scan RFID/QR, Pre-Clearance & POS\nOAuth2/JWT + TLS 1.3 • GS1 EPCIS 2.0');
+box('2',677,124,215,92,'g','MQTT Broker (TLS / mTLS)','Stream Suhu ±0,2°C & E-Nose VOC\nTopic ACL • QoS 1 • Sampling 5 Menit');
+box('2',912,124,223,92,'n','Edge Gateway 4G / LTE-M','Uplink In-Flight Buffer + Chiller DC\nStore-and-forward • API Cuaca & AWB');
+
+// Column 2 Middle: Ingestion & Storage
+label('2',441,256,'Layanan penerimaan & validasi AI','n');
+label('2',799,256,'Penyimpanan, EPCIS 2.0 & Blockchain','g');
+box('2',441,278,327,102,'b','Ingest Event EPCIS 2.0 & RFID','ObjectEvent, Association, Transformation\nLacak 7 titik hulu–hilir batch WGY-HYG-2026-088');
+box('2',441,390,327,102,'b','Ingest Telemetri Suhu & E-Nose (5 mnt)','Suhu 0–2°C, kelembapan, MQ135/MQ137 (ADC)\nKalibrasi Kaggle Food Spoilage (N=59.001 beef)');
+box('2',441,502,327,102,'b','Validasi GIGO & AI Dynamic Shelf-Life','Enklosur IP67 hidrofobik; AI prediksi TVC (log10)\nRule: >3,5°C (>30 mnt) / MQ137 >300 ADC = Kritis');
+
+box('2',799,278,336,154,'g','Cloud ERP, WMS & Forecasting HORECA','Master 3 SKU: Ribeye 500, Striploin 400, MAP 300 kg\nIntegrasi POS & API Cuaca JMA/BMKG (+buffer 10%)\nRotasi FEFO dinamis & pemicu Markdown B2B 20–25%\nTarget akurasi TVC >88% & forecast HORECA >85%');
+box('2',799,444,336,160,'g','Time-Series DB & Hyperledger Fabric','TSDB log suhu 5 mnt + Hyperledger Fabric konsorsium\nHash JP-ID 10-digit (1357924680), Halal & ekskursi\nSengketa klaim asuransi selesai &lt;24 jam\n<b>Hash immutable: 0x9f4a...c812 | Trace: &lt;10 dtk</b>');
+
+// Column 2 Bottom: Security / Zero-Trust
+label('3',441,615,'Pengguna & Perangkat Lapangan','s');
+label('3',799,615,'Kontrol Akses & Tata Kelola Zero-Trust','p');
+box('3',438,636,330,84,'s','Petugas RPH Hyogo, Maskapai, DC & HORECA','Scanner RFID UHF/QR 2D • Web QR ringan mitra UMKM');
+box('3',438,730,330,84,'s','Tim QA/Halal, Logistik, Eksekutif & Karantina','Control Tower web • Auditor BPJPH/Barantin read-only');
+box('3',799,636,336,178,'p','RBAC & Zero-Trust Privacy Separation','Least privilege lintas negara: eksportir tak lihat\nharga ritel RI; konsumen hanya akses asal, BMS & Halal\n\nEnkripsi TLS 1.3 • mTLS Sertifikat Perangkat X.509\nMFA tim QA & Admin ERP • Audit trail anti-manipulasi\nAcuan: GS1 EPCIS 2.0, Halal BPJPH & Cold Chain QA');
+
+box('3',438,834,222,100,'b','Audit Log Immutable','Append-only hash Event;\nbukti klaim asuransi &lt;24 jam');
+box('3',675,834,222,100,'b','In-Flight Buffer & Backup','Edge Gateway simpan 7–10 jam\npenerbangan; sync 4G/5G');
+box('3',912,834,223,100,'n','Gatekeeper Mutu E-Nose','Blokir rilis jika TVC ≥6,0 log10;\nwajib verifikasi Halal & JP-ID');
+
+// Column 3: Dashboard, Disruption Response & Reverse Logistics
+box('4',1178,124,380,172,'b','Layanan Aplikasi & Pemicu Otomatis','<b>Traceability End-to-End (EPCIS 2.0)</b>\nRPH Hyogo ↔ KIX ↔ CGK ↔ DC Jakarta ↔ HORECA\n<b>Peringatan Dini 3 Sinyal (Cuaca · IoT · POS)</b>\nTaifun >6 jam · Suhu >3,5°C · Gas MQ137 >300 ADC\n<b>Pre-Clearance, Re-Icing & Reverse Trigger</b>\nAjukan jalur hijau CGK & alihkan stok near-expiry');
+box('4',1178,314,380,176,'t','Dashboard Control Tower WagyuChain','Antarmuka Eksekutif & Operasional Real-Time\n• Container CB-12 (WGY-HYG-2026-088): 3,9°C | MQ137 248 ADC\n<b style="color:#b4364a">• TVC Sliced MAP: 4,8 log10 (135 kg) → Markdown 20–25%</b>\n• Skenario 54 jam: Spoilage 545 kg → turun 56 kg (-89,7%)\n<b style="color:#1f8270">• Laba Pulih: -Rp789 jt → +Rp769,94 jt (+Rp1,56 M)</b>\n• Stockout 685 → 86 kg (-87,4%) • Limbah TPA 0,69%');
+
+label('5',1178,507,'RESPONS GANGGUAN 54 JAM & SIRKULARITAS (KASUS TAIFUN)','o');
+box('5',1178,530,380,72,'o','1. Peringatan Cuaca & Pre-Clearance CGK','API JMA/BMKG delay >6 jam → aktivasi buffer +10%\n& ajukan pre-clearance digital CGK (&lt;4 jam)','side al');
+box('5',1178,622,380,72,'o','2. Re-Icing Aktif PCM & Pemantauan E-Nose','Suhu 3,9°C >3,5°C (>30 mnt) → isi dry-ice/PCM;\njaga inti &lt;2°C & TVC di bawah 3,7 log10 CFU/g','side');
+box('5',1178,714,380,72,'o','3. Dynamic Markdown & Audit QA/Blockchain','Serap 135 kg via diskon 20–25% ke HORECA;\n56 kg sisa diaudit TVC Blockchain untuk reverse flow','side');
+
+box('6',1178,814,184,122,'g','♻ Olahan Sekunder (65%)','<b>36 kg · Pulih Rp34,20 jt</b>\nTVC &lt;6,0 (aman konsumsi):\nPatty, Bakso &amp; Rendang Beku\nDapur mitra (Rp950rb/kg)');
+box('6',1374,814,184,122,'o','⚙ Rendering/BSF & TPA','<b>11 kg · Pulih Rp935 rb</b> (Tallow/BSF)\n<b style="color:#b4364a">TPA Murni: 9 kg (0,69%)</b>\nTarget KPI TPA &lt;1,5% tercapai;\nhemat limbah 536 kg (-98,3%)');
+
+// Flow labels & Footer Legend
+label('2',455,225,'D2 • telemetri suhu & E-Nose (5 mnt)','t',';width:auto;background:#eef6f7;padding:1px 8px;border-radius:4px');
+label('2',942,241,'D4a • uplink Gateway & cuaca','b',';width:auto;background:#eef4fa;padding:1px 8px;border-radius:4px');
+label('1 2',268,452,'D1 / D3 • RFID/QR, FEFO & EPCIS','b',';width:220px;text-align:center;background:#fff;padding:1px 6px;transform:rotate(-90deg)');
+label('6',580,956,'D4b • audit TVC Blockchain, berita acara reverse flow (36 kg olahan · 11 kg tallow/BSF · 9 kg TPA) → REST API / Fabric','r',';width:auto;background:#fff;padding:1px 8px');
+
+label('h',42,1018,'<span style="color:#132a3e">──▶ Aliran fisik Wagyu (JP→ID)</span>　　<span style="color:#2f6f9f">- - ▶ Data / telemetri digital (D1–D4a)</span>　　<span style="color:#1f8270">-·-▶ Instruksi / kontrol & keputusan AI</span>　　<span style="color:#b4364a">──▶ Aliran balik sirkular & audit (D4b)</span>','s',';width:1500px');
+add('t','h',42,1044,1516,0,'s',
+  'D1: master stok & FEFO • D2: telemetri suhu 0–2°C & gas E-Nose (5 mnt) • D3: event GS1 EPCIS 2.0 (RFID/QR) • D4a: gateway seluler + API cuaca/AWB • D4b: audit reverse logistics. Titik = sambungan; persilangan tanpa titik = terpisah.<br>' +
+  'Kalibrasi Kaggle: Kobe Beef (10.783 ekspor; 515 SIN, 0 RI), Cold Chain Logistics (N=7.000; 18% delay 7,17°C), Food Spoilage IoT (N=59.001 beef; MQ135/MQ137 & TVC 3,81→8,79 log10).<br>' +
+  'Hasil simulasi Excel skenario gangguan 54 jam: tanpa sistem rugi -Rp789,0 jt (545 kg rusak, 685 kg stockout) → dengan Smart SCM laba pulih +Rp769,94 jt (selisih +Rp1,56 M; limbah TPA hanya 9 kg / 0,69%).'
+).style.cssText+=';font-weight:400;line-height:19px';
+
+// SVG Arrows
+const col={k:'#132a3e',d:'#2f6f9f',c:'#1f8270',r:'#b4364a'};
+let svg='<svg width="1600" height="1130"><defs>'+
+  Object.entries(col).map(([k,c])=>`<marker id="${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('')+
+  '</defs>';
+[
+  ['1','k','M195 264V279M195 420V435M195 576V591M195 732V747'],
+  ['1 2','d','M348 185H378M348 345H378M348 505H378M348 820H378M378 820V156H436',1],
+  ['2','d','M348 370H403V234H843V218',1],
+  ['2','d','M348 670H420V250H1023V218',1],
+  ['2','d','M912 170H894M636 216V276M741 216V276M768 441H797',1],
+  ['3','d','M768 725H797',1],
+  ['2 4','d','M1135 380H1157V210H1176M1368 296V312',1],
+  ['3 2','c','M1087 634V604',1],
+  ['4 5','c','M1525 490V528',1],
+  ['5','c','M1368 602V620',1],
+  ['5 6','c','M1368 694V712M1368 786V802H1270V814'],
+  ['5 6','r','M1368 802H1466V814'],
+  ['6','r','M1270 934V965M1466 934V965H378V820',1]
+].forEach(([g,k,d,dash])=>svg+=`<path data-g="${g}" class="${dash?'d':''}" d="${d}" stroke="${col[k]}" marker-end="url(#${k})"/>`);
+S.insertAdjacentHTML('beforeend',svg+'</svg>');
+
+// Tour Steps
+const steps=[
+  ['Gambaran utama','',[0,0,1600,1130],'Tekan → atau Spasi untuk memulai tur arsitektur. F untuk layar penuh.'],
+  ['Alur fisik','1',[20,85,450,835],'Wagyu A5 bergerak dari RPH Hyogo → KIX/SIN → CGK → DC Jakarta → 5 klaster HORECA.'],
+  ['Integrasi data','2',[370,85,790,535],'Event GS1 EPCIS 2.0 & telemetri suhu/E-Nose 5 mnt masuk lewat API, MQTT, & Edge Gateway.'],
+  ['Keamanan','3',[420,600,730,350],'Zero-Trust: RBAC lintas negara, TLS 1.3 + mTLS X.509, buffer in-flight & gatekeeper TVC.'],
+  ['Dashboard','4',[1150,85,430,420],'Control Tower memantau suhu 3,9°C, MQ137 248 ADC, pemicu Markdown & pemulihan laba +Rp1,56 M.'],
+  ['Respons','5',[1150,495,430,305],'Respons gangguan 54 jam: Pre-clearance CGK, Re-icing PCM aktif & Dynamic Markdown 20–25%.'],
+  ['Disposisi','6',[640,720,940,285],'Zero-Waste Reverse Logistics (56 kg): 36 kg olahan (+Rp34,2 jt), 11 kg tallow/BSF, 9 kg TPA (0,69%).']
+];
+let cur=0,timer;
+const view=document.getElementById('view'),cap=document.getElementById('cap');
+function go(i){
+  cur=(i+steps.length)%steps.length;
+  const[n,g,[x,y,w,h],text]=steps[cur];
+  const s=Math.min(view.clientWidth/w,view.clientHeight/h);
+  S.style.transform=`translate(${(view.clientWidth-w*s)/2-x*s}px,${(view.clientHeight-h*s)/2-y*s}px) scale(${s})`;
+  S.querySelectorAll('[data-g]').forEach(e=>{
+    const on=!g||e.dataset.g.split(' ').includes(g);
+    e.classList.toggle('dim',!on);
+    e.classList.toggle('hot',!!g&&on);
+  });
+  cap.textContent=text;
+  N.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cur));
+}
+function btn(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;N.append(b);return b}
+function stop(){clearInterval(timer);timer=0;auto.textContent='Putar otomatis'}
+btn('‹ Kembali',()=>{stop();go(cur-1)});
+steps.forEach((s,i)=>btn(s[0],()=>{stop();go(i)}).dataset.i=i);
+btn('Lanjut ›',()=>{stop();go(cur+1)});
+const auto=btn('Putar otomatis',()=>{if(timer)return stop();auto.textContent='Jeda';timer=setInterval(()=>go(cur+1),7000)});
+const full=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
+btn('Layar penuh',full);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();stop();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){stop();go(cur-1)}
+  else if(e.key==='Escape'){stop();go(0)}
+  else if(e.key==='f')full();
+});
+new ResizeObserver(()=>go(cur)).observe(view);
+</script>
+</body>
+</html>
